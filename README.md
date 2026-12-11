@@ -27,14 +27,14 @@ Required Components:<br>
     LED, 330 ohm resistor, push button<br>
     Laptop capable of running the code provided in this repository<br>
 <br>
-Workspace:<br>
+# Workspace:
     Once assembled, securely mount robot to a tabletop or large, open surface. Draw a line extending from the robotic system mount approximately 9 inches forward, perpendicular to the edge of the mounting surface. Center a piece of 8.5" x 11" printer paper along this line, with the absolute center of the paper lying exactly 9" from the base of the robot. Setup the camera such that it is capable of viewing the entire sheet of paper from overhead, as close to an overhead (90 deg) angle as possible using the developed mount. <br>
 <br>
-Wiring:<br>
+# Wiring:
   Wire the actuators, controllers, Arduino, and other components as depicted in the following wiring setup diagram:<br>
   <img width="3194" height="2446" alt="Wiring-Setup-Pick_and_place" src="https://github.com/user-attachments/assets/0692d614-b3d7-482f-9b4b-a75d59e6c745" />
 <br>
-To START the robot:<br>
+# To START the robot:
 Apply 12V DC to both motor controllers, 5V DC to the electromagnet and servomotor<br>
 Connect the Arduino MEGA and Logitech webcam to the computer over USB<br>
 Upload latest Arduino code to MEGA<br>
@@ -42,7 +42,7 @@ Initiate Windows Forms App Code<br>
 Once the form loads, choose the COM port corresponding to the Arduino MEGA and tune the saturation slider to isolate the shapes in the output image<br>
 Once the MEGA sends the first "READY" message, click "START"<br>
 <br>
-To STOP the robot:<br>
+# To STOP the robot:
 Press the KILL Switch <br>
 OR <br>
 click "STOP" on the Windows from to stop sending new motion targets<br>
@@ -50,20 +50,20 @@ OR <br>
 Disconnect Input Power<br>
 
 <br>
-Serial Command Protocol:<br>
+#Serial Command Protocol:
   PC -> Robot<br>
-    M,<x>,<y>,<type><br> 
+    M,x,y,type<br> 
       where M indicates a motion command,<br>
-      <x> indicates the gripper x position in mm,<br> 
-      <y> indicates the gripper y position in mm,<br>
-      <type> indicates the detected shape of the current target<br><br>
-    P,<x>,<y>,<a>,<bin><br>
+      x indicates the gripper x position in mm,<br> 
+      y indicates the gripper y position in mm,<br>
+      type indicates the detected shape of the current target<br><br>
+    P,x,y,a,bin<br>
       where P indicates a practice motion command,<br>
-      <x> indicates the gripper x position in mm,<br>
-      <y> indicates the gripper y position in mm,<br>
-      <a> indicates the angle theta in degrees,<br><br>
-      <bin> indicates the sorting bin determined by the shape and color within the simulator<br><br>
-    S,<a><br>
+      x indicates the gripper x position in mm,<br>
+      y indicates the gripper y position in mm,<br>
+      a indicates the angle theta in degrees,<br><br>
+      bin indicates the sorting bin determined by the shape and color within the simulator<br><br>
+    S,a<br>
       where S indicates a practice servo motion command,<br>
       <a> indicates the desired servo angle<br><br>
     R<br>
@@ -77,7 +77,7 @@ Serial Command Protocol:<br>
       indicates the completion of a motion command<br><br>
     OK,R<br>
       indicates system has been reset from kill-switch trigger<br><br>
-    ERR,<reason><br>
+    ERR,reason<br>
       indicates robotic system has entered an error state due to <reason><br>
       <reason> may include any of the following:<br>
         STOP<br>
