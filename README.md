@@ -10,28 +10,28 @@ Source code for pick-and-place robotic arm project. Utilizes Windows Forms appli
 
   #### Actuators:
   
--Nema 17 Stepper Motor w/ 27:1 Planetary Gearbox
--Nema 17 Stepper Motor w/ 400mm T8 Lead Screw
--45KG Servo Motor
--Adafruit 5V Electromagnet w/ 10Kg Holding Force
--Custom-designed actuator mounts
+-Nema 17 Stepper Motor w/ 27:1 Planetary Gearbox<br>
+-Nema 17 Stepper Motor w/ 400mm T8 Lead Screw<br>
+-45KG Servo Motor<br>
+-Adafruit 5V Electromagnet w/ 10Kg Holding Force<br>
+-Custom-designed actuator mounts<br>
 
   #### Controllers:
   
-  -TMC2208 SilentStepStick Stepper Motor Driver (x2)
-  -Adafruit MOSFET Driver 5648
-  -Arduino MEGA 2560
+  -TMC2208 SilentStepStick Stepper Motor Driver (x2)<br>
+  -Adafruit MOSFET Driver 5648<br>
+  -Arduino MEGA 2560<br>
   
   #### Camera System:
   
-  -Logitech C270 Webcam
-  -Custom-designed camera tripod mount
+  -Logitech C270 Webcam<br>
+  -Custom-designed camera tripod mount<br>
 
   ### Misc:
   
--Benchtop power supply capable of providing +12V and +5V
--LED, 330 ohm resistor, push button
--Laptop capable of running the code provided in this repository
+-Benchtop power supply capable of providing +12V and +5V<br>
+-LED, 330 ohm resistor, push button<br>
+-Laptop capable of running the code provided in this repository<br>
 
 ## Workspace:
 
