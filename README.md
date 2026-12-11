@@ -28,7 +28,7 @@ Required Components:<br>
     Laptop capable of running the code provided in this repository<br>
 <br>
 # Workspace:
-    Once assembled, securely mount robot to a tabletop or large, open surface. Draw a line extending from the robotic system mount approximately 9 inches forward, perpendicular to the edge of the mounting surface. Center a piece of 8.5" x 11" printer paper along this line, with the absolute center of the paper lying exactly 9" from the base of the robot. Setup the camera such that it is capable of viewing the entire sheet of paper from overhead, as close to an overhead (90 deg) angle as possible using the developed mount. <br>
+    Once assembled, securely mount robot to a tabletop or large, open surface. Draw a line extending from the robotic system mount approximately 9 inches forward, perpendicular to the edge of the mounting surface. Center a piece of 8.5" x 11" printer paper along this line, with the absolute center of the paper lying exactly 9" from the base of the robot. Setup the camera such that it is capable of viewing the entire sheet of paper from overhead, as close to an overhead (90 deg) angle as possible using the developed mount.
 <br>
 # Wiring:
   Wire the actuators, controllers, Arduino, and other components as depicted in the following wiring setup diagram:<br>
