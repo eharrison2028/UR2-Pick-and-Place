@@ -94,7 +94,7 @@ Disconnect Input Power
     
 #### ?
 
--where ? indicates a request for the current system status  
+-where ? indicates a request for the current system status  <br>
 
   ### Robot -> PC
   
@@ -112,20 +112,20 @@ Disconnect Input Power
   
   #### ERR,reason
       
-  -indicates robotic system has entered an error state due to '<reason>'
-  -'<reason>' may include any of the following: 
-  **'STOP'**
-     Kill-switch triggered 
-  **'TOO_LONG'**
-    provided command has too many characters for command parser 
-  **'BUSY'**
-    robot is busy, command cannot be processed yet 
-  **'BIN'**
-    provided sorting bin is not valid 
-  **'HOME'**
-    robot was not returned to home position as expected after previous motion command 
-  **'COMMAND'**
-    provided command cannot be interpreted   
+  -indicates robotic system has entered an error state due to '<reason>'<br>
+  -'<reason>' may include any of the following: <br>
+  **'STOP'**<br>
+     Kill-switch triggered <br>
+  **'TOO_LONG'**<br>
+    provided command has too many characters for command parser <br>
+  **'BUSY'**<br>
+    robot is busy, command cannot be processed yet <br>
+  **'BIN'**<br>
+    provided sorting bin is not valid <br>
+  **'HOME'**<br>
+    robot was not returned to home position as expected after previous motion command <br>
+  **'COMMAND'**<br>
+    provided command cannot be interpreted   <br><br>
 
 ## Known Issues 
 
