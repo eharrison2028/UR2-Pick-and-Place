@@ -128,11 +128,11 @@ Disconnect Input Power
     provided command cannot be interpreted   <br><br>
 
 ## Known Issues 
-
--Rotational actuator suffers from slipping within the coupling 
-  **Solution:** Redesign coupling, use adhesive and shims in meantime 
--Camera h-transform can change with positional change of camera 
-  **Solution:** Perform recalibration with calculated positions 
--Wiring can be messy and disorganized 
-  **Solution:** add headers, designated pin wiring to improve debugging process 
+<br>
+-Rotational actuator suffers from slipping within the coupling <br>
+  **Solution:** Redesign coupling, use adhesive and shims in meantime <br>
+-Camera h-transform can change with positional change of camera <br>
+  **Solution:** Perform recalibration with calculated positions <br>
+-Wiring can be messy and disorganized <br>
+  **Solution:** add headers, designated pin wiring to improve debugging process <br>
     
