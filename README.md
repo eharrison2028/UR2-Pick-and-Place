@@ -1,2 +1,103 @@
 # UR2-Pick-and-Place
 Source code for pick-and-place robotic arm project. Utilizes Windows Forms application to process webcam input, compute transformation, and operate robotic system over serial communication
+
+Team member: Emma Harrison
+Role: Developer, Mechanical Design, Construction, Testing, Debugging, Demonstration
+
+Setup:
+Required Components:
+  Actuators:
+    Nema 17 Stepper Motor w/ 27:1 Planetary Gearbox
+    Nema 17 Stepper Motor w/ 400mm T8 Lead Screw
+    45KG Servo Motor
+    Adafruit 5V Electromagnet w/ 10Kg Holding Force
+    Custom-designed actuator mounts
+  
+  Controllers:
+    TMC2208 SilentStepStick Stepper Motor Driver (x2)
+    Adafruit MOSFET Driver 5648
+    Arduino MEGA 2560
+  
+  Camera System:
+    Logitech C270 Webcam
+    Custom-designed camera tripod mount
+
+  Misc:
+    Benchtop power supply capable of providing +12V and +5V
+    LED, 330 ohm resistor, push button
+    Laptop capable of running the code provided in this repository
+
+Workspace:
+    Once assembled, securely mount robot to a tabletop or large, open surface. Draw a line extending from the robotic system mount approximately 9 inches forward, perpendicular to the edge of the mounting surface. Center a piece of 8.5" x 11" printer paper along this line, with the absolute center of the paper lying exactly 9" from the base of the robot. Setup the camera such that it is capable of viewing the entire sheet of paper from overhead, as close to an overhead (90 deg) angle as possible using the developed mount. 
+
+Wiring:
+  Wire the actuators, controllers, Arduino, and other components as depicted in the following wiring setup diagram:
+  <img width="3194" height="2446" alt="Wiring-Setup-Pick_and_place" src="https://github.com/user-attachments/assets/0692d614-b3d7-482f-9b4b-a75d59e6c745" />
+
+To START the robot:
+Apply 12V DC to both motor controllers, 5V DC to the electromagnet and servomotor
+Connect the Arduino MEGA and Logitech webcam to the computer over USB
+Upload latest Arduino code to MEGA
+Initiate Windows Forms App Code
+Once the form loads, choose the COM port corresponding to the Arduino MEGA and tune the saturation slider to isolate the shapes in the output image
+Once the MEGA sends the first "READY" message, click "START"
+
+To STOP the robot:
+Press the KILL Switch 
+OR 
+click "STOP" on the Windows from to stop sending new motion targets
+OR 
+Disconnect Input Power
+
+
+Serial Command Protocol:
+  PC -> Robot
+    M,<x>,<y>,<type> 
+      where M indicates a motion command,
+      <x> indicates the gripper x position in mm, 
+      <y> indicates the gripper y position in mm,
+      <type> indicates the detected shape of the current target
+    P,<x>,<y>,<a>,<bin>
+      where P indicates a practice motion command,
+      <x> indicates the gripper x position in mm,
+      <y> indicates the gripper y position in mm,
+      <a> indicates the angle theta in degrees,
+      <bin> indicates the sorting bin determined by the shape and color within the simulator
+    S,<a>
+      where S indicates a practice servo motion command,
+      <a> indicates the desired servo angle
+    R
+      where R resets a kill-switch latch
+    ?
+      where ? indicates a request for the current system status
+  Robot -> PC
+    READY
+      indicates system is ready at startup to begin receiving motion commands
+    DONE
+      indicates the completion of a motion command
+    OK,R
+      indicates system has been reset from kill-switch trigger
+    ERR,<reason>
+      indicates robotic system has entered an error state due to <reason>
+      <reason> may include any of the following:
+        STOP
+          Kill-switch triggered
+        TOO_LONG
+          provided command has too many characters for command parser
+        BUSY
+          robot is busy, command cannot be processed yet
+        BIN
+          provided sorting bin is not valid
+        HOME
+          robot was not returned to home position as expected after previous motion command
+        COMMAND
+          provided command cannot be interpreted 
+
+Known Issues
+-Rotational actuator suffers from slipping within the coupling
+  Solution: Redesign coupling, use adhesive and shims in meantime
+-Camera h-transform can change with positional change of camera
+  Solution: Perform recalibration with calculated positions
+-Wiring can be messy and disorganized
+  Solution: add headers, designated pin wiring to improve debugging process
+    
